@@ -6,7 +6,7 @@
   <title>dittos — We Build, deploy, and scale exactly as envisioned.</title>
   <meta name="description" content="End-to-end web development, DevOps engineering, and cloud infrastructure. Dittos brings your exact product vision to production, flawlessly.">
   <meta name="theme-color" content="#1D6FF2">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9.5' cy='9.5' r='4.5' fill='%231D6FF2'/%3E%3Ccircle cx='22.5' cy='9.5' r='4.5' fill='%235B9BFF'/%3E%3Ccircle cx='9.5' cy='22.5' r='4.5' fill='%235B9BFF'/%3E%3Ccircle cx='22.5' cy='22.5' r='4.5' fill='%231D6FF2'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="dittos-emblem.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,14 +18,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="dittos home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22">
-            <circle cx="6.5" cy="6.5" r="3.4" fill="#1D6FF2"/>
-            <circle cx="17.5" cy="6.5" r="3.4" fill="#60A5FA"/>
-            <circle cx="6.5" cy="17.5" r="3.4" fill="#60A5FA"/>
-            <circle cx="17.5" cy="17.5" r="3.4" fill="#1D6FF2"/>
-          </svg>
-        </span>
+        <img class="brand-mark" src="dittos-emblem.svg" alt="" aria-hidden="true">
         <span class="brand-name">dittos</span>
       </a>
 
@@ -64,40 +57,8 @@
       <div class="hero-board">
         <!-- Centerpiece -->
         <div class="hero-center">
-          <div class="hero-app-badge" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="44" height="44">
-              <defs>
-                <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#93C5FD"/>
-                  <stop offset="100%" stop-color="#3B82F6"/>
-                </linearGradient>
-                <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#2563EB"/>
-                  <stop offset="100%" stop-color="#1D4ED8"/>
-                </linearGradient>
-                <linearGradient id="cubeRight" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#60A5FA"/>
-                  <stop offset="100%" stop-color="#2563EB"/>
-                </linearGradient>
-              </defs>
-              <!-- Back-right cube -->
-              <g transform="translate(27, 8)">
-                <polygon points="14,0 26,6.5 14,13 2,6.5" fill="url(#cubeTop)"/>
-                <polygon points="2,6.5 14,13 14,26 2,19.5" fill="url(#cubeLeft)"/>
-                <polygon points="26,6.5 26,19.5 14,26 14,13" fill="url(#cubeRight)"/>
-              </g>
-              <!-- Front-left cube -->
-              <g transform="translate(9, 25)">
-                <polygon points="14,0 26,6.5 14,13 2,6.5" fill="url(#cubeTop)"/>
-                <polygon points="2,6.5 14,13 14,26 2,19.5" fill="url(#cubeLeft)"/>
-                <polygon points="26,6.5 26,19.5 14,26 14,13" fill="url(#cubeRight)"/>
-              </g>
-              <!-- Connecting sync arrows -->
-              <path d="M16 25 C15 16, 20 12, 27 12" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
-              <path d="M24 9.5 L28 12 L24.5 14.5" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M49 38 C50 47, 45 51, 38 51" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
-              <path d="M41 53.5 L37 51 L40.5 48.5" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+          <div class="hero-app-badge">
+            <img class="hero-emblem" src="dittos-emblem.svg" alt="" aria-hidden="true">
           </div>
 
           <h1 id="hero-heading">
@@ -150,35 +111,17 @@
           </div>
         </aside>
 
-        <!-- Floating Card 2: Let's talk with us (Top Right — Clickable Official Contact) -->
-        <!-- TODO: Replace the Gmail URL below with Dittos' official email link -->
-        <aside class="hero-card card-connect" aria-label="Direct contact channels">
-          <div class="folder-tab" aria-hidden="true"></div>
-          <div class="folder-body">
-            <div class="connect-head">
-              <p class="card-kicker">Let's talk with us</p>
-              <span class="click-here-badge" aria-hidden="true">Click here &darr;</span>
-            </div>
-            <div class="social-tiles">
-              <a
-                class="social-tile"
-                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@dittos.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Send us an email via Gmail"
-              >
-                <svg aria-hidden="true" viewBox="0 0 48 48" width="34" height="34">
-                  <path fill="#4285F4" d="M6 14.5V36c0 1.65 1.35 3 3 3h5V23.2L6 17.2v-2.7z"/>
-                  <path fill="#34A853" d="M42 14.5V36c0 1.65-1.35 3-3 3h-5V23.2l8-6v-2.7z"/>
-                  <path fill="#FBBC05" d="M34 23.2V11.8L24 19.3l-10-7.5v11.4l10 7.5 10-7.5z"/>
-                  <path fill="#EA4335" d="M6 14.5v2.7l8 6V11.8L9.6 8.5C7.5 6.9 6 8.4 6 11v3.5z"/>
-                  <path fill="#C5221F" d="M42 14.5v2.7l-8 6V11.8l4.4-3.3c2.1-1.6 3.6-.1 3.6 2.5v3.5z"/>
-                </svg>
-                <span class="tile-tooltip" aria-hidden="true">Gmail</span>
-              </a>
-            </div>
-            <p class="card-foot">Direct message &bull; Quick response &bull; Schedule a call</p>
+        <!-- Floating Card 2: How We Work (Top Right) -->
+        <aside class="hero-card card-process-mini" aria-label="How we work">
+          <div class="card-head">
+            <h2>How we work</h2>
+            <p>A clear path from idea to launch</p>
           </div>
+          <ol class="mini-process-list">
+            <li><span>01</span><div><strong>Align</strong><p>Set goals and scope together.</p></div></li>
+            <li><span>02</span><div><strong>Build</strong><p>Turn the plan into working software.</p></div></li>
+            <li><span>03</span><div><strong>Launch</strong><p>Deploy, hand over, and keep improving.</p></div></li>
+          </ol>
         </aside>
 
         <!-- Floating Card 3: Active Builds (Bottom Left) -->
@@ -840,7 +783,7 @@
             <ul class="price-features">
               <li>Senior full-stack &amp; cloud engineers</li>
               <li>Weekly production releases</li>
-              <li>Direct Slack / Gmail / async access</li>
+              <li>Direct Slack / email / async access</li>
               <li>Infrastructure monitoring &amp; scaling</li>
             </ul>
             <a class="btn btn-primary" href="#contact">Let's talk with us</a>
@@ -869,36 +812,16 @@
           <span class="pill">Let's talk with us</span>
           <h2 id="contact-heading">Ready to build and ship? Reach out directly.</h2>
           <p class="section-lead">
-            Send us a direct email via Gmail, or share your project brief using the form. We reply fast and keep every conversation practical.
+            Share a few details about your project and we’ll get back to you with practical next steps.
           </p>
-
-          <!-- TODO: Replace the Gmail URL below with Dittos' official email link -->
-          <div class="contact-channels">
-            <a
-              class="channel-card"
-              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@dittos.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="channel-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" width="28" height="28">
-                  <path fill="#4285F4" d="M6 14.5V36c0 1.65 1.35 3 3 3h5V23.2L6 17.2v-2.7z"/>
-                  <path fill="#34A853" d="M42 14.5V36c0 1.65-1.35 3-3 3h-5V23.2l8-6v-2.7z"/>
-                  <path fill="#FBBC05" d="M34 23.2V11.8L24 19.3l-10-7.5v11.4l10 7.5 10-7.5z"/>
-                  <path fill="#EA4335" d="M6 14.5v2.7l8 6V11.8L9.6 8.5C7.5 6.9 6 8.4 6 11v3.5z"/>
-                  <path fill="#C5221F" d="M42 14.5v2.7l-8 6V11.8l4.4-3.3c2.1-1.6 3.6-.1 3.6 2.5v3.5z"/>
-                </svg>
-              </span>
-              <span class="channel-text">
-                <strong>Gmail</strong>
-                <span>Send a direct email</span>
-              </span>
-              <span class="channel-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-          </div>
+          <a class="contact-email-link" href="mailto:hello@dittos.dev">hello@dittos.dev <span aria-hidden="true">&nearr;</span></a>
         </div>
 
         <form class="contact-form" action="mailto:hello@dittos.dev" method="post" enctype="text/plain" autocomplete="on">
+          <div class="form-heading">
+            <h3>Tell us about your project</h3>
+            <p>A few details will help us make the first conversation useful.</p>
+          </div>
           <div class="form-row">
             <div class="field">
               <label for="contact-name">Your name</label>
@@ -939,7 +862,7 @@
           </div>
 
           <button class="btn btn-primary btn-lg form-submit" type="submit">Send message</button>
-          <p class="form-footnote">Prefer a direct email? Click Gmail on the left for immediate access.</p>
+          <p class="form-footnote">We’ll only use your details to follow up about this project.</p>
         </form>
       </div>
     </section>
@@ -950,14 +873,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="#top" aria-label="dittos home">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22">
-                <circle cx="6.5" cy="6.5" r="3.4" fill="#1D6FF2"/>
-                <circle cx="17.5" cy="6.5" r="3.4" fill="#60A5FA"/>
-                <circle cx="6.5" cy="17.5" r="3.4" fill="#60A5FA"/>
-                <circle cx="17.5" cy="17.5" r="3.4" fill="#1D6FF2"/>
-              </svg>
-            </span>
+            <img class="brand-mark" src="dittos-emblem.svg" alt="" aria-hidden="true">
             <span class="brand-name">dittos</span>
           </a>
           <p class="footer-tagline">Build, deploy, and scale &mdash; exactly as envisioned.</p>
@@ -975,13 +891,6 @@
           </ul>
         </nav>
 
-        <div>
-          <p class="footer-heading">Official Profiles</p>
-          <!-- TODO: Replace the Gmail URL below with Dittos' official email link -->
-          <ul class="footer-links">
-            <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@dittos.dev" target="_blank" rel="noopener noreferrer">Gmail</a></li>
-          </ul>
-        </div>
       </div>
 
       <div class="footer-bottom">
