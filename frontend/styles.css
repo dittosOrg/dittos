@@ -2,7 +2,7 @@
 
 @layer theme {
   :root {
-    --color-bg: #ffffff;
+    --color-bg: #F5F5F7;
     --color-surface: #ffffff;
     --color-surface-subtle: #f8fafc;
     --color-surface-board: #fafcff;
