@@ -21,11 +21,7 @@ if (form instanceof HTMLFormElement) {
     event.preventDefault()
     if (!form.reportValidity()) return
 
-    const backendUrl = document.querySelector('meta[name="backend-url"]')?.getAttribute("content")?.trim()
-    const action = form.getAttribute("action") || "/project"
-    const endpoint = backendUrl
-      ? new URL(action, backendUrl)
-      : new URL(action, window.location.href)
+    const endpoint = "https://api.dittos.in/project"
     const formData = new FormData(form)
     const payload = Object.fromEntries(formData.entries())
 
