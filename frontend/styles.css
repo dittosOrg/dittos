@@ -1824,7 +1824,37 @@
     color: var(--color-ink-soft);
   }
 
-  /* Accessibility: Motion & Forced Colors */
+/* Contact form feedback toast */
+.form-toast {
+  position: fixed;
+  z-index: 1000;
+  inset-inline: 1rem;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inline-size: fit-content;
+  max-inline-size: min(32rem, calc(100vw - 2rem));
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border, #d7deea);
+  border-radius: 0.85rem;
+  background: var(--color-surface, #fff);
+  color: var(--color-ink, #172033);
+  box-shadow: 0 12px 36px rgb(16 30 54 / 18%);
+  font-weight: 600;
+}
+
+.form-toast[data-kind="success"] {
+  border-color: #16804a;
+}
+
+.form-toast[data-kind="error"] {
+  border-color: #b42318;
+}
+
+.form-toast[hidden] {
+  display: none;
+}
+
+/* Accessibility: Motion & Forced Colors */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

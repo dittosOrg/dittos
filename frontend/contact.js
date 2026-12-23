@@ -3,6 +3,19 @@ const form = document.querySelector("#project-form")
 if (form instanceof HTMLFormElement) {
   const status = form.querySelector("#project-form-status")
   const submitButton = form.querySelector('button[type="submit"]')
+  const toast = document.querySelector("#form-toast")
+  let toastTimer
+
+  function showToast(message, kind) {
+    if (!(toast instanceof HTMLElement)) return
+    window.clearTimeout(toastTimer)
+    toast.textContent = message
+    toast.dataset.kind = kind
+    toast.hidden = false
+    toastTimer = window.setTimeout(() => {
+      toast.hidden = true
+    }, 6000)
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault()
@@ -35,13 +48,17 @@ if (form instanceof HTMLFormElement) {
       }
 
       form.reset()
-      if (status) status.textContent = result?.message || "Thanks — your project details have been sent."
+      const message = result?.message || "Thanks — your project details have been sent."
+      if (status) status.textContent = message
+      showToast(message, "success")
     } catch (error) {
+      const message = error instanceof Error
+        ? error.message
+        : "We couldn't send your message. Please try again."
       if (status) {
-        status.textContent = error instanceof Error
-          ? error.message
-          : "We couldn't send your message. Please try again."
+        status.textContent = message
       }
+      showToast(message, "error")
     } finally {
       if (submitButton instanceof HTMLButtonElement) {
         submitButton.disabled = false
