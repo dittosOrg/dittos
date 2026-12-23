@@ -1,0 +1,9 @@
+{
+  "$schema": "https://vercel.sh",
+  "bunVersion": "1.4.5",
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  }
+}
