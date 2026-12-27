@@ -285,7 +285,7 @@ describe("POST /project rate limiter", () => {
     client.disconnect()
   })
 
-  test("does not apply rate limiter globally to GET /", async () => {
+  test("does not apply /project email rate limiter globally to GET / while applying IP limiter above routes", async () => {
     const store = new InMemoryRateLimitStore({ cleanupIntervalMs: 0 })
     const app = createApp({
       projectRateLimitStore: store,
@@ -298,7 +298,31 @@ describe("POST /project rate limiter", () => {
         expect(res.status).toBe(200)
         expect(await res.text()).toBe("Live")
         expect(res.headers.get("RateLimit-Limit")).toBeNull()
+        expect(res.headers.get("RateLimit-Policy")).toContain("q=100; w=900")
+        expect(res.headers.get("RateLimit")).toContain("r=")
+        expect(res.headers.get("X-RateLimit-Limit")).toBeNull()
       }
+    })
+
+    store.close()
+  })
+
+  test("express-rate-limit above routes enforces IP limit across requests", async () => {
+    const store = new InMemoryRateLimitStore({ cleanupIntervalMs: 0 })
+    const app = createApp({
+      projectRateLimitStore: store,
+      ipRateLimitMax: 3,
+      sendEmail: async () => {},
+    })
+
+    await withServer(app, async (baseUrl) => {
+      for (let i = 1; i <= 3; i++) {
+        const res = await fetch(`${baseUrl}/`)
+        expect(res.status).toBe(200)
+      }
+
+      const blocked = await fetch(`${baseUrl}/`)
+      expect(blocked.status).toBe(429)
     })
 
     store.close()

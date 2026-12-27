@@ -11,11 +11,15 @@ function buildRedisOptions(env: NodeJS.ProcessEnv): RedisOptions {
   }
 
   const baseOptions: RedisOptions = {
-    // Fail fast instead of queueing requests indefinitely when Redis is down.
+    // Defer TCP/TLS connection until first command (serverless cold-start friendly)
+    // while bounding connect/command latency so unavailable Redis fails closed fast.
+    lazyConnect: true,
     maxRetriesPerRequest: 1,
-    enableOfflineQueue: false,
-    connectTimeout: 3000,
-    lazyConnect: false,
+    connectTimeout: 2000,
+    commandTimeout: 2500,
+    retryStrategy(times) {
+      return Math.min(times * 150, 2000)
+    },
   }
 
   if (env.REDIS_TLS === "true" || env.REDIS_URL?.trim().startsWith("rediss://")) {

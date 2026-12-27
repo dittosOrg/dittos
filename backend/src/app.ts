@@ -1,5 +1,8 @@
 import express, { type Express } from "express"
 import cors from "cors"
+import { rateLimit, type Store as ExpressRateLimitStore } from "express-rate-limit"
+import { RedisStore, type RedisReply } from "rate-limit-redis"
+import type Redis from "ioredis"
 import z from "zod"
 import { sendProjectEmail, type ProjectInquiry } from "./email.ts"
 import {
@@ -36,9 +39,10 @@ const timelineLabels: Record<z.infer<typeof PostProjectSchema>["timeline"], stri
 
 export function createDefaultProjectRateLimitStore(
   env: NodeJS.ProcessEnv = process.env,
+  redisClient?: Redis,
 ): RateLimitStore {
-  if (isRedisConfigured(env)) {
-    return new RedisRateLimitStore(createRedisClient(env))
+  if (redisClient || isRedisConfigured(env)) {
+    return new RedisRateLimitStore(redisClient ?? createRedisClient(env))
   }
 
   console.warn(
@@ -50,13 +54,21 @@ export function createDefaultProjectRateLimitStore(
 export type CreateAppOptions = {
   sendEmail?: (project: ProjectInquiry) => Promise<void>
   projectRateLimitStore?: RateLimitStore
+  redisClient?: Redis
+  ipRateLimitStore?: ExpressRateLimitStore
+  ipRateLimitMax?: number
 }
 
 export function createApp(options: CreateAppOptions = {}): Express {
   const app = express()
   const sendEmail = options.sendEmail ?? sendProjectEmail
+  const sharedRedisClient =
+    options.redisClient ??
+    (!options.projectRateLimitStore && isRedisConfigured() ? createRedisClient() : undefined)
+
   const projectRateLimitStore =
-    options.projectRateLimitStore ?? createDefaultProjectRateLimitStore()
+    options.projectRateLimitStore ??
+    createDefaultProjectRateLimitStore(process.env, sharedRedisClient)
 
   const projectRateLimiter = createRateLimiter({
     prefix: "project",
@@ -66,6 +78,17 @@ export function createApp(options: CreateAppOptions = {}): Express {
     getIdentifier: extractProjectUserEmail,
   })
 
+  const ipStore =
+    options.ipRateLimitStore ??
+    (sharedRedisClient
+      ? new RedisStore({
+          prefix: "rl:ip:",
+          sendCommand: (command: string, ...args: string[]) =>
+            sharedRedisClient.call(command, ...args) as Promise<RedisReply>,
+        })
+      : undefined)
+
+  app.set("trust proxy", 1)
   app.use(express.json({ limit: "16kb" }))
   app.use(express.urlencoded({ extended: false, limit: "16kb" }))
   app.use(
@@ -74,6 +97,19 @@ export function createApp(options: CreateAppOptions = {}): Express {
       methods: "POST",
     }),
   )
+
+  const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    limit: options.ipRateLimitMax ?? 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes).
+    standardHeaders: "draft-8", // draft-6: `RateLimit-*` headers; draft-7 & draft-8: combined `RateLimit` header
+    legacyHeaders: false, // Disable the `X-RateLimit-*` headers.
+    ipv6Subnet: 56, // Set to 60 or 64 to be less aggressive, or 52 or 48 to be more aggressive
+    passOnStoreError: true, // Let per-route fail-closed limiter handle Redis outages cleanly.
+    ...(ipStore ? { store: ipStore } : {}),
+  })
+
+  // Apply the IP rate limiting middleware to all requests above app routes.
+  app.use(limiter)
 
   app.get("/", (_req, res) => res.status(200).send("Live"))
 
