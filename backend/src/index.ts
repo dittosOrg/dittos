@@ -2,8 +2,21 @@ import express from "express"
 import cors from "cors"
 import z from "zod"
 import { sendProjectEmail } from "./email.ts"
+import { rateLimit } from "express-rate-limit";
+import { RedisStore } from "rate-limit-redis";
+import { createClient } from "redis";
+
+
 
 const app = express()
+
+
+const redisClient = createClient({
+  url: process.env.REDIS_URL || "redis://127.0.0.1:6379",
+});
+redisClient.on("error", (err) => console.error("Redis client error:", err));
+await redisClient.connect();
+
 
 app.use(express.json({ limit: "16kb" }))
 app.use(express.urlencoded({ extended: false, limit: "16kb" }))
@@ -37,6 +50,17 @@ const timelineLabels: Record<z.infer<typeof PostProjectSchema>["timeline"], stri
   exploring: "Just exploring",
 }
 
+const apiLimiter = rateLimit({
+  windowMs: 1 * 60 * 1000, // 15 minutes
+  limit: 5, // Max requests per window
+  standardHeaders: "draft-8", // Combined RateLimit header
+  legacyHeaders: false,
+  store: new RedisStore({
+    sendCommand: (...args) => redisClient.sendCommand(args),
+  }),
+});
+
+app.use(apiLimiter)
 app.post("/project", async (req, res) => {
   const parsedBody = PostProjectSchema.safeParse(req.body)
   if (!parsedBody.success) {
